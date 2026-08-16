@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahamadou Bassirou Issaka Dan Narba — Geoscientist</title>
+<meta name="description" content="Geoscientist specializing in gravity & magnetic data interpretation, GIS and remote sensing. MSc candidate, Eskişehir Technical University.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231C2430'/%3E%3Cpath d='M2 20 L9 12 L14 18 L20 6 L30 16' stroke='%234FA3A8' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --basalt:#1C2430;
+    --basalt-2:#232D3D;
+    --basalt-3:#2B3648;
+    --limestone:#EDE7D9;
+    --iron:#C1793F;
+    --teal:#4FA3A8;
+    --slate:#8B96A8;
+    --line:rgba(237,231,217,0.12);
+    --maxw:920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--basalt);
+    color:var(--limestone);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--teal); outline-offset:3px; border-radius:2px;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--limestone);
+    margin:0;
+  }
+
+  /* ---------- depth rail ---------- */
+  .rail{
+    position:fixed;
+    left:0; top:0; bottom:0;
+    width:64px;
+    border-right:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:28px;
+    z-index:50;
+    background:linear-gradient(180deg, rgba(28,36,48,0.9), rgba(28,36,48,0.55));
+    backdrop-filter:blur(2px);
+  }
+  .rail-mark{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.62rem;
+    color:var(--slate);
+    writing-mode:vertical-rl;
+    margin-top:auto;
+    margin-bottom:18px;
+    letter-spacing:0.08em;
+  }
+  .rail-dot{width:6px;height:6px;border-radius:50%;background:var(--teal); margin-top:14px; flex-shrink:0;}
+  @media (max-width:760px){ .rail{display:none;} }
+
+  .wrap{ margin-left:64px; }
+  @media (max-width:760px){ .wrap{margin-left:0;} }
+
+  section{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:96px 28px;
+    position:relative;
+  }
+  section + section{ border-top:1px solid var(--line); }
+
+  .depth-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;
+    color:var(--slate);
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .depth-tag::before{
+    content:"";
+    width:22px; height:1px; background:var(--slate);
+  }
+
+  /* ---------- hero ---------- */
+  #hero{
+    min-height:640px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:72px;
+    padding-bottom:72px;
+    overflow:hidden;
+  }
+  .contour-bg{
+    position:absolute; inset:0;
+    z-index:-1;
+    opacity:0.35;
+    pointer-events:none;
+  }
+  .hero-inner{
+    display:flex;
+    align-items:flex-start;
+    gap:44px;
+    flex-wrap:wrap;
+  }
+  .hero-text{ flex:1 1 420px; min-width:280px; }
+  .profile-photo{
+    flex:0 0 auto;
+    width:176px; height:176px;
+    border-radius:50%;
+    overflow:hidden;
+    position:relative;
+    border:2px solid var(--teal);
+    box-shadow:0 0 0 6px rgba(79,163,168,0.12), 0 0 0 1px var(--basalt);
+    background:var(--basalt-2);
+  }
+  .profile-photo img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    filter:grayscale(12%) contrast(1.02);
+  }
+  .profile-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.62rem;
+    color:var(--slate);
+    text-align:center;
+    margin-top:10px;
+    letter-spacing:0.08em;
+  }
+  @media (max-width:600px){
+    .profile-photo{ width:120px; height:120px; }
+  }
+  .hero-name{
+    font-size:clamp(2.1rem, 5.4vw, 3.6rem);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin-top:14px;
+    max-width:620px;
+  }
+  .hero-tagline{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--slate);
+    font-size:1rem;
+    margin-top:20px;
+    max-width:52ch;
+  }
+  .hero-tagline b{ color:var(--limestone); font-weight:500; }
+  .wave{ margin-top:40px; width:100%; max-width:520px; height:auto; }
+  .wave path{
+    stroke:var(--iron);
+    stroke-width:1.6;
+    fill:none;
+    stroke-dasharray:900;
+    stroke-dashoffset:900;
+    animation:draw 2.2s ease-out forwards 0.3s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  .cta-row{ display:flex; gap:14px; margin-top:40px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.82rem;
+    padding:12px 20px;
+    border-radius:3px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary{ background:var(--teal); color:var(--basalt); font-weight:500; }
+  .btn-primary:hover{ transform:translateY(-1px); background:#5cb3b8; }
+  .btn-ghost{ border:1px solid var(--line); color:var(--limestone); }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* ---------- about ---------- */
+  .lede{ font-size:1.12rem; max-width:62ch; color:var(--limestone); }
+  .lede + .lede{ margin-top:16px; color:#C9C2B2; font-size:1rem; }
+  .meta-grid{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:20px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.82rem;
+  }
+  .meta-grid dt{ color:var(--slate); margin-bottom:4px; }
+  .meta-grid dd{ margin:0; color:var(--limestone); }
+
+  /* ---------- experience: log entries ---------- */
+  .log{ position:relative; padding-left:26px; border-left:1px solid var(--line); }
+  .log-entry{ position:relative; padding-bottom:38px; }
+  .log-entry:last-child{ padding-bottom:0; }
+  .log-entry::before{
+    content:""; position:absolute; left:-31px; top:5px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--basalt); border:2px solid var(--iron);
+  }
+  .log-role{ font-family:'Space Grotesk',sans-serif; font-size:1.12rem; font-weight:600; }
+  .log-org{ color:var(--teal); font-size:0.92rem; margin-top:2px; }
+  .log-date{ font-family:'IBM Plex Mono',monospace; font-size:0.76rem; color:var(--slate); margin-top:2px; }
+  .log-bullets{ margin:14px 0 0; padding-left:18px; color:#C9C2B2; font-size:0.96rem; }
+  .log-bullets li{ margin-bottom:6px; }
+
+  /* ---------- skills legend ---------- */
+  .legend{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:28px; margin-top:8px; }
+  .legend-group h3{ font-size:0.98rem; margin-bottom:12px; }
+  .legend-swatch{ display:inline-block; width:9px; height:9px; margin-right:9px; border-radius:1px; }
+  .tag-list{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.76rem;
+    padding:6px 11px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    color:#C9C2B2;
+  }
+
+  /* ---------- projects: core cards ---------- */
+  .cores{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:8px; }
+  .core-card{
+    background:var(--basalt-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .core-img{
+    height:150px;
+    width:100%;
+    background:
+      repeating-linear-gradient(115deg, rgba(79,163,168,0.16) 0px, rgba(79,163,168,0.16) 2px, transparent 2px, transparent 14px),
+      linear-gradient(160deg, var(--basalt-3), var(--basalt-2));
+    position:relative;
+  }
+  .core-img img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .core-body{ padding:18px 22px 22px; border-left:3px solid var(--iron); }
+  .core-card h3{ font-size:1rem; line-height:1.4; margin-bottom:8px; }
+  .core-card p{ font-size:0.9rem; color:var(--slate); margin:0; }
+
+  /* ---------- education / awards ---------- */
+  .edu-item{ padding:16px 0; border-bottom:1px solid var(--line); }
+  .edu-item:last-child{ border-bottom:none; }
+  .edu-top{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .edu-degree{ font-weight:600; font-size:1rem; }
+  .edu-date{ font-family:'IBM Plex Mono',monospace; font-size:0.76rem; color:var(--slate); }
+  .edu-org{ color:var(--slate); font-size:0.88rem; margin-top:3px; }
+
+  .awards-list{ margin:0; padding-left:18px; color:#C9C2B2; font-size:0.94rem; }
+  .awards-list li{ margin-bottom:8px; }
+
+  /* ---------- contact ---------- */
+  #contact{ padding-bottom:120px; }
+  .contact-links{ display:flex; flex-direction:column; gap:2px; margin-top:28px; max-width:420px; }
+  .contact-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 4px; border-bottom:1px solid var(--line);
+    text-decoration:none; color:var(--limestone);
+    font-family:'IBM Plex Mono',monospace; font-size:0.88rem;
+  }
+  .contact-row span:first-child{ color:var(--slate); }
+  .contact-row:hover{ color:var(--teal); }
+  footer{
+    max-width:var(--maxw); margin:0 auto; padding:0 28px 48px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--slate);
+  }
+</style>
+</head>
+<body>
+
+<nav class="rail" aria-hidden="true">
+  <div class="rail-dot"></div>
+  <div class="rail-dot"></div>
+  <div class="rail-dot"></div>
+  <div class="rail-dot"></div>
+  <div class="rail-dot"></div>
+  <div class="rail-dot"></div>
+  <span class="rail-mark">SUBSURFACE PROFILE — MBIDN26</span>
+</nav>
+
+<div class="wrap">
+
+  <section id="hero">
+    <svg class="contour-bg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#4FA3A8" stroke-width="1">
+        <path d="M-20 500 C 150 460, 250 540, 420 480 S 700 420, 940 470" opacity="0.5"/>
+        <path d="M-20 440 C 160 400, 260 470, 430 410 S 690 350, 940 400" opacity="0.4"/>
+        <path d="M-20 380 C 170 340, 270 400, 440 340 S 680 280, 940 330" opacity="0.3"/>
+        <path d="M-20 320 C 180 280, 280 330, 450 270 S 670 210, 940 260" opacity="0.22"/>
+        <path d="M-20 260 C 190 220, 290 260, 460 200 S 660 140, 940 190" opacity="0.15"/>
+      </g>
+    </svg>
+
+    <p class="eyebrow">Geoscientist — Geophysics · GIS · Exploration</p>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 class="hero-name">Mahamadou Bassirou<br>Issaka Dan Narba</h1>
+        <p class="hero-tagline">MSc candidate in <b>Geosciences (Geophysics)</b> at Eskişehir Technical University. I read what gravity, magnetic and resistivity data say about what's underground — and turn it into maps people can act on.</p>
+      </div>
+      <div>
+        <div class="profile-photo">
+          <img src="assets/profile.jpg" alt="Portrait of Mahamadou Bassirou Issaka Dan Narba" onerror="this.parentElement.style.display='none'">
+        </div>
+        <p class="profile-tag">ESKİŞEHİR, TR</p>
+      </div>
+    </div>
+
+    <svg class="wave" viewBox="0 0 520 80" aria-hidden="true">
+      <path d="M0 40 Q 20 10, 40 40 T 80 40 Q 100 65, 120 40 T 160 40 Q 180 5, 200 40 T 240 40 Q 260 60, 280 40 T 320 40 Q 340 15, 360 40 T 400 40 Q 420 55, 440 40 T 480 40 T 520 40"/>
+    </svg>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:dannarba2@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="assets/CV_Mahamadou_Bassirou.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn btn-ghost" href="https://github.com/dannarba2-cloud" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="depth-tag">150 m — About</p>
+    <p class="lede">I combine mineral-exploration coursework — metallogeny, ore-deposit models (VMS &amp; MVT), geochemical exploration — with hands-on geophysical fieldwork: gravity, magnetic and electrical-resistivity surveying, aeromagnetic interpretation, and geological mapping.</p>
+    <p class="lede">Day to day, that means processing regional gravity and magnetic datasets to delineate subsurface structures, running spectral analysis to estimate source depths, and turning satellite and field data into spatial-analysis products in Python and GIS.</p>
+    <dl class="meta-grid">
+      <div><dt>Based in</dt><dd>Eskişehir, Türkiye</dd></div>
+      <div><dt>Languages</dt><dd>French, Hausa (native) · Turkish (C1) · English (B2)</dd></div>
+      <div><dt>Institution</dt><dd>Eskişehir Technical University</dd></div>
+      <div><dt>Advisor</dt><dd>Doç. Dr. Emir Balkan</dd></div>
+    </dl>
+  </section>
+
+  <section id="experience">
+    <p class="depth-tag">400 m — Experience</p>
+    <div class="log">
+      <div class="log-entry">
+        <div class="log-role">Graduate Researcher</div>
+        <div class="log-org">Dept. of Earth Sciences and Earthquake Engineering, Eskişehir Technical University</div>
+        <div class="log-date">SEPT 2024 — PRESENT</div>
+        <ul class="log-bullets">
+          <li>Process and interpret regional gravity and magnetic datasets to delineate subsurface geological structures and tectonic features.</li>
+          <li>Apply spectral analysis and filtering techniques to estimate upper-crust and magnetic source depths.</li>
+          <li>Conduct earthquake hazard and probability analysis using regional seismic catalogues.</li>
+        </ul>
+      </div>
+      <div class="log-entry">
+        <div class="log-role">Field Geophysicist — Summer Contract</div>
+        <div class="log-org">ZSN Geology Engineering, Eskişehir</div>
+        <div class="log-date">AUG — SEPT 2025</div>
+        <ul class="log-bullets">
+          <li>Applied the electrical-resistivity method for groundwater exploration in the field.</li>
+        </ul>
+      </div>
+      <div class="log-entry">
+        <div class="log-role">Research Intern</div>
+        <div class="log-org">Dept. of Geology / Geophysics Laboratory, Mohammed First University</div>
+        <div class="log-date">FEB — JUN 2022</div>
+        <ul class="log-bullets">
+          <li>Analyzed and interpreted aeromagnetic data and digitized a geological map.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="depth-tag">800 m — Skills</p>
+    <div class="legend">
+      <div class="legend-group">
+        <h3><span class="legend-swatch" style="background:var(--iron)"></span>Geophysical methods</h3>
+        <div class="tag-list">
+          <span class="tag">Gravity & Magnetic Surveys</span>
+          <span class="tag">Aeromagnetic Interpretation</span>
+          <span class="tag">Electrical Resistivity</span>
+          <span class="tag">Spectral Analysis</span>
+          <span class="tag">Oasis Montaj</span>
+          <span class="tag">Zond3D</span>
+          <span class="tag">Surfer</span>
+        </div>
+      </div>
+      <div class="legend-group">
+        <h3><span class="legend-swatch" style="background:var(--teal)"></span>Geology</h3>
+        <div class="tag-list">
+          <span class="tag">Ore-Deposit Models (VMS/MVT)</span>
+          <span class="tag">Metallogeny</span>
+          <span class="tag">Geochemical Exploration</span>
+          <span class="tag">Petrography</span>
+          <span class="tag">Field Mapping</span>
+        </div>
+      </div>
+      <div class="legend-group">
+        <h3><span class="legend-swatch" style="background:var(--limestone)"></span>Data & GIS</h3>
+        <div class="tag-list">
+          <span class="tag">Python</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">ArcGIS</span>
+          <span class="tag">QGIS</span>
+          <span class="tag">MapInfo</span>
+          <span class="tag">Remote Sensing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="depth-tag">1100 m — Selected work</p>
+    <div class="cores">
+      <div class="core-card">
+        <div class="core-img"><img src="assets/project-1.jpg" alt="" onerror="this.remove()"></div>
+        <div class="core-body">
+          <h3>Shallow crustal structure of the Seferihisar Geothermal Zone</h3>
+          <p>Master's thesis — integrating potential-field and seismic interpretation to characterize a geothermal target.</p>
+        </div>
+      </div>
+      <div class="core-card">
+        <div class="core-img"><img src="assets/project-2.jpg" alt="" onerror="this.remove()"></div>
+        <div class="core-body">
+          <h3>Ground gravity profiles vs. global gravity models</h3>
+          <p>Comparative analysis using the Eskişehir Basin as a case study.</p>
+        </div>
+      </div>
+      <div class="core-card">
+        <div class="core-img"><img src="assets/project-3.jpg" alt="" onerror="this.remove()"></div>
+        <div class="core-body">
+          <h3>Magnetic map interpretation — Bni Oukil</h3>
+          <p>Aeromagnetic exploration case study, Morocco.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <p class="depth-tag">1400 m — Education &amp; recognition</p>
+    <div>
+      <div class="edu-item">
+        <div class="edu-top"><span class="edu-degree">M.Sc. Geosciences (Geophysics)</span><span class="edu-date">SEPT 2024 — PRESENT</span></div>
+        <div class="edu-org">Eskişehir Technical University, Türkiye · GPA 3.97/4.00</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-top"><span class="edu-degree">M.Sc. Mineral Resources Exploration (coursework completed)</span><span class="edu-date">2022 — 2023</span></div>
+        <div class="edu-org">Cadi Ayyad University, Marrakech, Morocco</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-top"><span class="edu-degree">B.Sc. Earth and Universe Sciences</span><span class="edu-date">2019 — 2022</span></div>
+        <div class="edu-org">Mohammed First University, Morocco · GPA 3.00/4.00, Honors</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-top"><span class="edu-degree">Academic Turkish (Estömer)</span><span class="edu-date">2023 — 2024</span></div>
+        <div class="edu-org">Eskişehir Technical University · Level C1 (76.50)</div>
+      </div>
+    </div>
+
+    <ul class="awards-list" style="margin-top:28px;">
+      <li>Winner, UENIT General Culture Competition, Samsun, Türkiye (2026)</li>
+      <li>Türkiye Government Scholarship (2023) · Moroccan Government Scholarship (2019)</li>
+      <li>Excellence Award, CETASSO (2021) &amp; UEEMO (2020) — Best Performance, Earth Sciences</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <p class="depth-tag">1700 m — Contact</p>
+    <p class="lede">Open to geophysics, exploration geology, GIS/geospatial and hydrogeology roles — remote or on-site, in Türkiye and internationally.</p>
+    <div class="contact-links">
+      <a class="contact-row" href="mailto:dannarba2@gmail.com"><span>Email</span><span>dannarba2@gmail.com</span></a>
+      <a class="contact-row" href="tel:+905521713026"><span>Phone</span><span>+90 552 171 30 26</span></a>
+      <a class="contact-row" href="https://tr.linkedin.com/in/mahamadou-bassirou-issaka-dan-narba-876283232" target="_blank" rel="noopener"><span>LinkedIn</span><span>/mahamadou-bassirou-issaka-dan-narba</span></a>
+      <a class="contact-row" href="https://www.researchgate.net/profile/Issaka-Dan-Narba-Mahamadou-Bassirou" target="_blank" rel="noopener"><span>ResearchGate</span><span>Issaka-Dan-Narba-Mahamadou-Bassirou</span></a>
+      <a class="contact-row" href="https://github.com/dannarba2-cloud" target="_blank" rel="noopener"><span>GitHub</span><span>dannarba2-cloud</span></a>
+    </div>
+  </section>
+
+  <footer>© 2026 Mahamadou Bassirou Issaka Dan Narba. Built as a static site.</footer>
+</div>
+
+</body>
+</html>
