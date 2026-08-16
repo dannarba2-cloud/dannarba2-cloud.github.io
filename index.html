@@ -270,6 +270,31 @@
   .awards-list{ margin:0; padding-left:18px; color:#C9C2B2; font-size:0.94rem; }
   .awards-list li{ margin-bottom:8px; }
 
+  /* ---------- publications ---------- */
+  .pub-item{
+    padding:18px 20px;
+    background:var(--basalt-2);
+    border:1px solid var(--line);
+    border-left:3px solid var(--teal);
+    border-radius:4px;
+    margin-bottom:14px;
+  }
+  .pub-item:last-child{ margin-bottom:0; }
+  .pub-cite{ font-size:0.95rem; color:var(--limestone); line-height:1.55; }
+  .pub-cite .pub-year{ color:var(--slate); }
+  .pub-status{
+    display:inline-block;
+    margin-top:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--iron);
+    border:1px solid rgba(193,121,63,0.4);
+    padding:3px 9px;
+    border-radius:20px;
+  }
+
   /* ---------- contact ---------- */
   #contact{ padding-bottom:120px; }
   .contact-links{ display:flex; flex-direction:column; gap:2px; margin-top:28px; max-width:420px; }
@@ -333,7 +358,8 @@
 
     <div class="cta-row">
       <a class="btn btn-primary" href="mailto:dannarba2@gmail.com">Get in touch</a>
-      <a class="btn btn-ghost" href="assets/CV_Mahamadou_Bassirou.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn btn-ghost" href="assets/CV_Mahamadou_Bassirou.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+      <a class="btn btn-ghost" href="assets/CV_Mahamadou_Bassirou.docx" download>Download CV (Word)</a>
       <a class="btn btn-ghost" href="https://github.com/dannarba2-cloud" target="_blank" rel="noopener">GitHub</a>
     </div>
   </section>
@@ -448,8 +474,17 @@
     </div>
   </section>
 
+  <section id="publications">
+    <p class="depth-tag">1250 m — Publications</p>
+    <div class="pub-item">
+      <p class="pub-cite">Issaka Dan Narba, M.B., Balkan, E. <span class="pub-year">(2025).</span> <em>Comparative Analysis of Ground Gravity Profiles and Global Gravity Models: A Case Study from the Eskişehir Basin.</em></p>
+      <span class="pub-status">Manuscript in preparation</span>
+    </div>
+    <p style="margin-top:18px; font-size:0.88rem; color:var(--slate);">Full list and updates on <a href="https://www.researchgate.net/profile/Issaka-Dan-Narba-Mahamadou-Bassirou" target="_blank" rel="noopener">ResearchGate</a>.</p>
+  </section>
+
   <section id="education">
-    <p class="depth-tag">1400 m — Education &amp; recognition</p>
+    <p class="depth-tag">1450 m — Education &amp; recognition</p>
     <div>
       <div class="edu-item">
         <div class="edu-top"><span class="edu-degree">M.Sc. Geosciences (Geophysics)</span><span class="edu-date">SEPT 2024 — PRESENT</span></div>
@@ -477,7 +512,7 @@
   </section>
 
   <section id="contact">
-    <p class="depth-tag">1700 m — Contact</p>
+    <p class="depth-tag">1750 m — Contact</p>
     <p class="lede">Open to geophysics, exploration geology, GIS/geospatial and hydrogeology roles — remote or on-site, in Türkiye and internationally.</p>
     <div class="contact-links">
       <a class="contact-row" href="mailto:dannarba2@gmail.com"><span>Email</span><span>dannarba2@gmail.com</span></a>
