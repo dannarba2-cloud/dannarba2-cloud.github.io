@@ -259,6 +259,30 @@
   .core-card h3{ font-size:1rem; line-height:1.4; margin-bottom:8px; }
   .core-card p{ font-size:0.9rem; color:var(--slate); margin:0; }
 
+  /* ---------- dev projects ---------- */
+  .dev-card{
+    background:var(--basalt-2);
+    border:1px solid var(--line);
+    border-left:3px solid var(--teal);
+    border-radius:4px;
+    padding:20px 22px;
+  }
+  .dev-card h3{ font-size:1rem; margin-bottom:6px; }
+  .dev-card p{ font-size:0.9rem; color:var(--slate); margin:0 0 14px; }
+  .dev-link{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.76rem;
+    color:var(--teal);
+    text-decoration:none;
+  }
+  .dev-link:hover{ text-decoration:underline; }
+  .dev-nolink{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    color:var(--slate);
+    font-style:italic;
+  }
+
   /* ---------- education / awards ---------- */
   .edu-item{ padding:16px 0; border-bottom:1px solid var(--line); }
   .edu-item:last-child{ border-bottom:none; }
@@ -443,6 +467,27 @@
           <span class="tag">MapInfo</span>
           <span class="tag">Remote Sensing</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dev-projects">
+    <p class="depth-tag">950 m — Software &amp; Tools</p>
+    <div class="cores">
+      <div class="dev-card">
+        <h3>NARBA AI</h3>
+        <p>Browser-based chat interface for local Ollama models, built as a single HTML file — deployable as a PWA or packaged with Electron/Capacitor for Windows and Android.</p>
+        <span class="dev-nolink">No public repo yet</span>
+      </div>
+      <div class="dev-card">
+        <h3>Geonarba</h3>
+        <p>Tool for analyzing geophysical data.</p>
+        <a class="dev-link" href="https://github.com/dannarba2-cloud/Narba_geoscience_codes" target="_blank" rel="noopener">github.com/dannarba2-cloud/Narba_geoscience_codes →</a>
+      </div>
+      <div class="dev-card">
+        <h3>Narba Transport</h3>
+        <p>Ride-booking / carpooling app.</p>
+        <span class="dev-nolink">No public repo yet</span>
       </div>
     </div>
   </section>
