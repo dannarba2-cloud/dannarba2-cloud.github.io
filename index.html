@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahamadou Bassirou Issaka Dan Narba | Geophysics &amp; Earth Science</title>
-<meta name="description" content="Mahamadou Bassirou Issaka Dan Narba — exploration geoscientist. Research in potential-field geophysics, geothermal exploration, geospatial analysis and open scientific software.">
-<meta name="theme-color" content="#f8fafb">
+<meta name="description" content="Mahamadou Bassirou Issaka Dan Narba, exploration geoscientist. Research in potential-field geophysics, geothermal exploration, geospatial analysis and open scientific software.">
+<meta name="theme-color" content="#faf6fb">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Mahamadou Bassirou Issaka Dan Narba | Geophysics & Earth Science">
 <meta property="og:description" content="Explore research, peer-reviewed publications, geophysical software and academic experience.">
@@ -339,6 +339,246 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
 @media(max-width:880px){.research-lead{grid-template-columns:1fr 1fr}.research-lead-copy{padding:25px}.research-portrait{min-height:460px}.software-card[data-software="geonarba"]{grid-template-columns:1fr}.software-card[data-software="geonarba"] .software-screen img{width:100%}}
 @media(max-width:690px){.research-lead{grid-template-columns:1fr;border-radius:24px;gap:0}.research-portrait{min-height:0;aspect-ratio:1/1;order:-1}.research-lead-copy{padding:25px 23px}.research-portrait figcaption{left:19px;right:19px;bottom:19px}.research-grid,.software-grid{grid-template-columns:1fr}.research-grid .research-feature,.software-card[data-software="geonarba"]{grid-column:auto}.pub-header{grid-template-columns:1fr}.paper-preview{width:min(180px,70%);justify-self:center}.software-card[data-software="narba-opportunities"] .software-screen img,.software-card[data-software="narba-halsha"] .software-screen img{height:310px}}
 
+
+/* Final visual system: stationary frosted backdrop, clean windows, media-specific accents. */
+:root{
+  color-scheme:light;
+  --page:#eeeaf2;--paper:#fff;--panel:#fff;--surface:#fcfbfd;--surface2:#f4f0f2;
+  --text:#24232b;--muted:#55545d;--line:#e5dfe5;--panel-border:#ffffff;
+  --accent:#82518b;--accentStrong:#62376b;--accentSoft:#f2e8f4;--accentSolid:#76467f;
+  --headingColor:#33243e;--secondaryHeading:#785151;--onAccent:#fff;
+  --dark:#332e36;--darkText:#fff;--darkMuted:#e5dfe5;
+  --header:rgba(255,255,255,.92);--shadow:0 18px 48px rgba(60,39,68,.09),0 2px 8px rgba(62,43,74,.045);
+  --name-start:#723669;--name-end:#a8493c;
+  --wash:linear-gradient(135deg,#fff5ed,#f4e9f4 58%,#e8f5f4)
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --page:#131315;--paper:#202022;--panel:#202022;--surface:#28282a;--surface2:#303033;
+  --text:#f6f3f0;--muted:#ccc7c6;--line:#454346;--panel-border:#39373b;
+  --accent:#e7b5ee;--accentStrong:#edc6f0;--accentSoft:#3c2f3e;--accentSolid:#c98bce;
+  --headingColor:#f6e8f9;--secondaryHeading:#ffd2bb;--onAccent:#211b23;
+  --dark:#28272a;--darkText:#f7f3ef;--darkMuted:#d1ccca;
+  --header:rgba(29,29,31,.94);--shadow:0 18px 50px rgba(0,0,0,.24),0 2px 8px rgba(0,0,0,.16);
+  --name-start:#f0c4ee;--name-end:#ffbf9e;
+  --wash:linear-gradient(135deg,#30282d,#29232d 58%,#252d2c)
+}
+html{background:var(--page);scroll-behavior:smooth}
+body{background:transparent;position:relative;isolation:isolate}
+body::before{
+  content:"";position:fixed;inset:-45px;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 0% 4%,#fbe5ac 0%,transparent 40%),
+    radial-gradient(ellipse at 27% 12%,#efc5d1 0%,transparent 52%),
+    radial-gradient(ellipse at 82% 10%,#b9e3e8 0%,transparent 48%),
+    radial-gradient(ellipse at 14% 93%,#e0b8cf 0%,transparent 49%),
+    radial-gradient(ellipse at 79% 86%,#d5c9ef 0%,transparent 49%),
+    radial-gradient(ellipse at 53% 56%,#c7e8ec 0%,transparent 53%),
+    #efedf3;
+  background-color:#efedf3;filter:blur(32px);transform:translateZ(0)
+}
+:root[data-theme=dark] body::before{
+  background:
+    radial-gradient(ellipse at 8% 0%,#553c30 0%,transparent 46%),
+    radial-gradient(ellipse at 79% 9%,#3a353d 0%,transparent 46%),
+    radial-gradient(ellipse at 94% 84%,#2b403c 0%,transparent 48%),
+    radial-gradient(ellipse at 11% 92%,#412c3a 0%,transparent 45%),
+    #171719;
+}
+main{gap:24px}
+main>.hero,main>.section,main>.section.alt,main>.band,main>.contact-section{
+  background:var(--panel);border:1px solid var(--panel-border);border-radius:34px;
+  box-shadow:var(--shadow);
+}
+main>.hero{background:var(--panel)}
+.site-header{box-shadow:0 6px 26px #3d2b4812,0 1px 0 var(--line);backdrop-filter:saturate(130%) blur(18px)}
+.brand strong{color:var(--headingColor)}
+.monogram{background:linear-gradient(135deg,#ad6869,#8873b2,#74b2b0);box-shadow:0 3px 12px #775d8120}
+.nav{background:var(--surface);border-color:var(--line);padding:5px;gap:4px}
+.nav a{padding:10px 13px;border-radius:999px;transition:background-color .18s,color .18s,box-shadow .18s}
+.nav a:hover,.nav a[aria-current=location]{background:var(--accentSoft);color:var(--accentStrong)}
+.nav a[aria-current=location]{box-shadow:inset 0 0 0 1px var(--line)}
+.nav a[href="#projects"],.nav a[href="#gallery"]{--accentSoft:#fce9e5;--accentStrong:#96382f}
+.nav a[href="#publications"]{--accentSoft:#f4e8eb;--accentStrong:#7c293d}
+.nav a[href="#dev-projects"],.nav a[href="#contact"]{--accentSoft:#e6f3ee;--accentStrong:#286d61}
+.nav a[href="#about"]{--accentSoft:#e8f1e7;--accentStrong:#3d6748}
+.nav a[href="#experience"]{--accentSoft:#f0e8f4;--accentStrong:#704680}
+:root[data-theme=dark] .nav a[href="#projects"],:root[data-theme=dark] .nav a[href="#gallery"]{--accentSoft:#442f30;--accentStrong:#ffc1b5}
+:root[data-theme=dark] .nav a[href="#publications"]{--accentSoft:#432f37;--accentStrong:#f6bdcc}
+:root[data-theme=dark] .nav a[href="#dev-projects"],:root[data-theme=dark] .nav a[href="#contact"]{--accentSoft:#293f39;--accentStrong:#afe5ce}
+:root[data-theme=dark] .nav a[href="#about"]{--accentSoft:#303d31;--accentStrong:#c4e7b5}
+:root[data-theme=dark] .nav a[href="#experience"]{--accentSoft:#3e3246;--accentStrong:#e6c7f2}
+.btn,.btn.compact,.text-link,.filter,.icon-button{
+  min-height:42px;border-radius:999px;font-weight:700;
+  transition:background-color .18s,border-color .18s,box-shadow .18s,color .18s,transform .18s;
+}
+.btn,.btn.compact{background:var(--paper);border:1px solid var(--line);color:var(--text);box-shadow:0 2px 6px #30233809}
+.btn:hover,.btn.compact:hover{border-color:var(--accent);color:var(--accentStrong);box-shadow:0 5px 15px #44354916;transform:translateY(-1px)}
+.btn.primary,:root[data-theme=dark] .btn.primary{background:var(--accentSolid);border-color:transparent;color:var(--onAccent);box-shadow:0 5px 14px #30233820}
+.btn.primary:hover,:root[data-theme=dark] .btn.primary:hover{color:var(--onAccent);filter:brightness(1.07)}
+.text-link{display:inline-flex;align-items:center;width:fit-content;max-width:100%;padding:9px 15px;background:var(--accentSoft);border:1px solid transparent;color:var(--accentStrong);text-decoration:none;line-height:1.25}
+.text-link:hover{border-color:var(--accent);color:var(--accentStrong)}
+.icon-button{background:var(--paper);box-shadow:0 3px 8px #30233809;min-height:0}
+.filter{background:var(--surface)}
+.filter[aria-pressed=true]{background:var(--accentSoft);color:var(--accentStrong);border-color:var(--accent)}
+.btn:active,.text-link:active,.filter:active,.icon-button:active{transform:translateY(1px)}
+h1{color:var(--text)}
+h2,.section-heading h2{color:var(--headingColor);letter-spacing:-.048em}
+h3,h4{color:var(--text)}
+.hero h1 span,:root[data-theme=dark] .hero h1 span{
+  color:var(--name-start);background:linear-gradient(100deg,var(--name-start),var(--name-end));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+}
+.hero .eyebrow{color:var(--accentStrong)}
+.hero .role{color:var(--secondaryHeading)}
+.portrait-frame{background:var(--wash);border-color:var(--line);box-shadow:0 9px 32px #38263d0a}
+.avatar-ring{background:conic-gradient(from 40deg,#a75f69,#c99f83,#8ab5b1,#a08cbc,#a75f69);box-shadow:0 8px 24px #583f651c}
+.profile-fields span{background:var(--paper);border:1px solid var(--line)}
+.availability{color:#287356}
+:root[data-theme=dark] .availability{color:#a6e5c0}
+main>.band{padding:0}
+.band-item{border-color:var(--line)}
+.band-item strong{color:var(--headingColor)}
+.band-item span{color:var(--muted)}
+.band-item:nth-child(1) strong{color:#336d60}
+.band-item:nth-child(2) strong{color:#a14536}
+.band-item:nth-child(3) strong{color:#79508a}
+:root[data-theme=dark] .band-item:nth-child(1) strong{color:#b2e3ce}
+:root[data-theme=dark] .band-item:nth-child(2) strong{color:#ffc2ab}
+:root[data-theme=dark] .band-item:nth-child(3) strong{color:#e3c2f4}
+
+/* Congress and research: coral red, warm cream, and the red of the photographed banners. */
+#projects{
+  --accent:#b4504c;--accentStrong:#942f37;--accentSoft:#fbece7;--accentSolid:#a33738;
+  --headingColor:#7e2635;--secondaryHeading:#a74c3d;--surface:#fffaf7;
+  --line:#eddfdb;--researchWash:linear-gradient(145deg,#fffaf4,#fce8e4 100%);
+  --researchCard:#fffcfa;--featureWash:linear-gradient(135deg,#fff5ea,#fae8e6);
+}
+:root[data-theme=dark] #projects{
+  --accent:#ffb5a4;--accentStrong:#ffc4b7;--accentSoft:#44302d;--accentSolid:#f1ab99;
+  --headingColor:#f4c2b8;--secondaryHeading:#f1a88f;--surface:#292626;
+  --line:#50413e;--researchWash:linear-gradient(145deg,#302a28,#392a2b);
+  --researchCard:#282525;--featureWash:linear-gradient(135deg,#302b27,#32272a);
+}
+.research-lead{background:var(--researchWash);border:1px solid var(--line);box-shadow:0 10px 32px #a0493920;color:var(--text)}
+.research-lead .research-kicker{color:var(--accentStrong);letter-spacing:.075em}
+.research-lead h2{color:var(--headingColor)}
+.research-lede{color:var(--muted)}
+.research-congress{background:var(--researchCard);border:1px solid var(--line)}
+.research-congress h3{color:var(--text)}
+.research-congress p:last-child{color:var(--muted)}
+.research-lead .btn.primary{background:var(--accentSolid);color:var(--onAccent);box-shadow:0 5px 14px #46282c18}
+.research-lead .btn:not(.primary){background:var(--paper);color:var(--accentStrong);border-color:var(--line)}
+.research-portrait::after{background:linear-gradient(180deg,transparent 63%,rgba(22,15,16,.90) 100%)}
+.research-portrait figcaption{color:#fff;text-shadow:0 1px 6px #191010}
+.research-portrait figcaption span,.research-portrait figcaption small{color:#fff2ec}
+.research-topics h3{color:var(--headingColor)}
+.research-feature{background:var(--featureWash);border:1px solid var(--line);color:var(--text)}
+.research-feature h3{color:var(--headingColor)}
+.research-feature p{color:var(--muted)}
+.research-feature .project-type{color:var(--accentStrong)}
+.research-feature .tag{background:var(--researchCard);color:var(--accentStrong);border:1px solid var(--line)}
+.project-card,.journey-item{background:var(--paper);border-color:var(--line)}
+.journey-item h3,.project-card h3{color:var(--text)}
+.journey-item time,.project-card .project-type{color:var(--accentStrong)}
+
+/* Publication: restrained university-journal maroon, paper white, and warm grey.
+   Explicit palette selection permits later articles to use their own media-specific colors. */
+#publications,[data-palette="estu"]{
+  --accent:#914051;--accentStrong:#7d2e42;--accentSoft:#f5e9ec;--accentSolid:#852f44;
+  --headingColor:#672d3c;--surface:#fcfaf9;--line:#e7dedf;
+}
+:root[data-theme=dark] #publications,:root[data-theme=dark] [data-palette="estu"]{
+  --accent:#ecb0c0;--accentStrong:#f3bdcd;--accentSoft:#413035;--accentSolid:#e4a8bb;
+  --headingColor:#f2c5d1;--surface:#2a2627;--line:#4b3e43;
+}
+.pdf-feature,.publication{background:var(--surface);border-color:var(--line)}
+.pdf-feature h3,.publication h3{color:var(--headingColor)}
+.publication-actions .btn:not(.primary){color:var(--accentStrong)}
+.publication-abstract summary{display:list-item;width:fit-content;max-width:100%;padding:8px 15px;border-radius:999px;background:var(--accentSoft);border:1px solid transparent;color:var(--accentStrong);transition:border-color .18s}
+.publication-abstract summary:hover{border-color:var(--accent)}
+.paper-preview{border-color:var(--line);box-shadow:0 6px 23px #442a3720}
+.pdf-viewer{border-color:var(--line)}
+
+/* Applications: one identity for each authentic interface. */
+#dev-projects{
+  --accent:#438778;--accentStrong:#2d7064;--accentSoft:#e9f5f0;--accentSolid:#286f62;
+  --headingColor:#235b51;
+}
+:root[data-theme=dark] #dev-projects{
+  --accent:#aee1ce;--accentStrong:#b9eed8;--accentSoft:#2a4038;--accentSolid:#a3d8bf;
+  --headingColor:#b7e1d2;
+}
+.software-card[data-software="geonarba"]{
+  --accent:#337f84;--accentStrong:#27676b;--accentSoft:#e0f2f0;--accentSolid:#236c71;
+  --headingColor:#21555a;--line:#d9e6e5;--appSurface:#f6fcfb;
+  background:var(--appSurface)
+}
+.software-card[data-software="narba-opportunities"]{
+  --accent:#a14f29;--accentStrong:#17635b;--accentSoft:#e5f3ed;--accentSolid:#a44820;
+  --headingColor:#195c54;--line:#d8e7e0;--appSurface:#f6fbf8;
+  background:var(--appSurface)
+}
+.software-card[data-software="narba-halsha"]{
+  --accent:#8864c6;--accentStrong:#674497;--accentSoft:#eee6fa;--accentSolid:#7754b1;
+  --headingColor:#563b83;--line:#e5ddec;--appSurface:#fbf8fe;
+  background:var(--appSurface)
+}
+:root[data-theme=dark] .software-card[data-software="geonarba"]{
+  --accent:#a1e0dc;--accentStrong:#b4e4e3;--accentSoft:#2c403f;--accentSolid:#9ad6d4;
+  --headingColor:#b7e8e4;--line:#435553;--appSurface:#252c2c;
+}
+:root[data-theme=dark] .software-card[data-software="narba-opportunities"]{
+  --accent:#f8c3a3;--accentStrong:#b3e4d2;--accentSoft:#304038;--accentSolid:#eab18c;
+  --headingColor:#afe4d1;--line:#405148;--appSurface:#262e2a;
+}
+:root[data-theme=dark] .software-card[data-software="narba-halsha"]{
+  --accent:#dbc1f3;--accentStrong:#e5cdfa;--accentSoft:#3d3048;--accentSolid:#d6b8ef;
+  --headingColor:#e3ccf7;--line:#54445d;--appSurface:#302833;
+}
+.software-card h3{color:var(--headingColor)}
+.software-card .software-copy .software-category,:root[data-theme=dark] .software-card .software-copy .software-category{color:var(--accentStrong)}
+.software-card[data-software="narba-opportunities"] .software-screen{background:#e4f3ee}
+.software-card[data-software="narba-halsha"] .software-screen{background:#f0eafa}
+.software-screen,.gallery-card{transition:box-shadow .18s,border-color .18s}
+.software-screen:hover,.gallery-card:hover{box-shadow:0 5px 18px #30233824;border-color:var(--accent)}
+/* Gallery, profile, background and contact have distinct, restrained editorial accents. */
+#gallery{--accent:#b16643;--accentStrong:#93472d;--accentSoft:#fceee4;--accentSolid:#a05035;--headingColor:#853a2e}
+#about{--accent:#638462;--accentStrong:#436a47;--accentSoft:#eaf3e6;--accentSolid:#52744e;--headingColor:#416044}
+#experience{--accent:#88629a;--accentStrong:#704786;--accentSoft:#f2eaf5;--accentSolid:#79528d;--headingColor:#614175}
+#contact{--accent:#53877a;--accentStrong:#2e7061;--accentSoft:#e5f3ed;--accentSolid:#327163;--headingColor:#265e51}
+:root[data-theme=dark] #gallery{--accent:#f7bf9e;--accentStrong:#ffd0b8;--accentSoft:#42322b;--accentSolid:#e6a684;--headingColor:#ffccb5}
+:root[data-theme=dark] #about{--accent:#b6d8a8;--accentStrong:#c6e4b8;--accentSoft:#303d2e;--accentSolid:#b9d7a9;--headingColor:#c9e6bd}
+:root[data-theme=dark] #experience{--accent:#dfbce8;--accentStrong:#ebcdf3;--accentSoft:#3c3044;--accentSolid:#dab5e9;--headingColor:#e9ccf2}
+:root[data-theme=dark] #contact{--accent:#aadbc7;--accentStrong:#b4e9d4;--accentSoft:#2c3e37;--accentSolid:#9fd0bd;--headingColor:#bbe6d6}
+.gallery-card,.method-group,.facts{background:var(--surface)}
+.gallery-caption strong,.method-group h3,.record-column h3,.awards h3{color:var(--headingColor)}
+.record .date{color:var(--accentStrong);background:var(--accentSoft);padding:5px 11px;border-radius:999px;display:inline-flex;max-width:100%}
+.contact-panel{background:linear-gradient(135deg,var(--surface),var(--accentSoft));border:1px solid var(--line);color:var(--text)}
+.contact-panel .eyebrow{color:var(--accentStrong)}
+.contact-panel h2{color:var(--headingColor)}
+.contact-panel p{color:var(--muted)}
+.contact-panel .btn{background:var(--accentSolid);color:var(--onAccent);border-color:transparent}
+.contact-list{gap:8px}
+.contact-list a,.contact-list a:first-child,.contact-list a:last-child{
+  border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--text);padding:12px 17px;
+  transition:background-color .18s,border-color .18s;
+}
+.contact-list a:hover{color:var(--accentStrong);border-color:var(--accent);background:var(--accentSoft)}
+.contact-list small{color:var(--muted)}
+.site-footer{color:var(--muted)}
+.footer-inner{background:var(--panel);border:1px solid var(--panel-border);border-radius:24px;max-width:1236px;width:calc(100% - 40px);padding:16px 24px;box-shadow:var(--shadow)}
+.footer-links{gap:7px}
+.footer-links a{padding:7px 12px;background:var(--surface);border-radius:999px;border:1px solid var(--line);color:var(--accentStrong)}
+.footer-links a:hover{border-color:var(--accent);background:var(--accentSoft)}
+dialog.lightbox::backdrop{background:#181517dc}
+@media(max-width:960px){.nav a{padding:11px 14px}}
+@media(max-width:800px){main{gap:16px}main>.hero,main>.section,main>.band,main>.contact-section{border-radius:26px}.footer-inner{width:calc(100% - 28px)}}
+@media(max-width:500px){.contact-list a,.contact-list a:first-child,.contact-list a:last-child{padding:12px 14px}.hero .role{font-size:1.03rem}.footer-inner{width:calc(100% - 18px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(forced-colors:active){.hero h1 span,:root[data-theme=dark] .hero h1 span{background:none;-webkit-text-fill-color:currentColor;color:CanvasText}}
+@media print{body::before{display:none}main>.hero,main>.section,main>.band,main>.contact-section{border:0;box-shadow:none;background:white}.footer-inner{box-shadow:none}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mahamadou Bassirou Issaka Dan Narba","jobTitle":"Geophysicist and scientific software developer","image":"assets/profile.jpg","alumniOf":{"@type":"CollegeOrUniversity","name":"Eskişehir Technical University"},"sameAs":["https://www.researchgate.net/profile/Issaka-Dan-Narba-Mahamadou-Bassirou","https://tr.linkedin.com/in/mahamadou-bassirou-issaka-dan-narba-876283232","https://github.com/dannarba2-cloud","https://orcid.org/0009-0005-2956-1391"],"knowsAbout":["Geophysics","Gravity and magnetic surveys","Geothermal exploration","GIS","Remote sensing"]}
@@ -365,7 +605,7 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
   <section class="hero" id="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="eyebrow">Geophysics · Exploration · Geothermal</p>
+        <p class="eyebrow">Geophysics, Exploration &amp; Geothermal</p>
         <h1 id="hero-title">Mahamadou Bassirou <span>Issaka Dan Narba</span></h1>
         <p class="role">M.Sc. Geosciences · Geophysicist</p>
         <p class="hero-description">I study the Earth’s subsurface through quantitative gravity and magnetic data processing, inversion, geothermal characterization and seismicity analysis. I also build scientific software that helps researchers turn data into insight.</p>
@@ -417,16 +657,16 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
         </article>
         <article class="project-card"><div class="project-type">Peer-reviewed research</div><h3>Global gravity models vs. terrestrial observations</h3><p>Comparing EGM2008, WGM2012 and GGMplus against 448 terrestrial gravity stations in the Eskişehir Basin to assess their ability to resolve regional and fault-related structures.</p><div class="tags"><span class="tag">Bouguer anomalies</span><span class="tag">Global gravity models</span><span class="tag">Power spectra</span></div><a class="text-link" href="#publications">View the published article</a></article>
         <article class="project-card"><div class="project-type">Seismicity research</div><h3>Earthquake recurrence and catalogue processing</h3><p>Investigating how magnitude homogenisation, Gardner–Knopoff declustering and magnitude of completeness influence Gutenberg–Richter estimates and Poisson recurrence probabilities.</p><div class="tags"><span class="tag">Seismic catalogues</span><span class="tag">Recurrence</span><span class="tag">Probability</span></div></article>
-        <article class="project-card"><div class="project-type">B.Sc. thesis · Morocco</div><h3>Magnetic map interpretation — Bni Oukil</h3><p>Analysed a ground magnetic survey of 1,019 stations in eastern Morocco and digitised geological maps for structural interpretation.</p><div class="tags"><span class="tag">Ground magnetics</span><span class="tag">Geological mapping</span><span class="tag">GIS</span></div></article>
+        <article class="project-card"><div class="project-type">B.Sc. thesis · Morocco</div><h3>Magnetic map interpretation in Bni Oukil</h3><p>Analysed a ground magnetic survey of 1,019 stations in eastern Morocco and digitised geological maps for structural interpretation.</p><div class="tags"><span class="tag">Ground magnetics</span><span class="tag">Geological mapping</span><span class="tag">GIS</span></div></article>
         <article class="project-card"><div class="project-type">Applied field geophysics</div><h3>Electrical resistivity for groundwater</h3><p>Acquired Schlumberger vertical electrical soundings, processed apparent-resistivity curves and supported identification of favourable groundwater zones with ZSN Geology Engineering.</p><div class="tags"><span class="tag">DC resistivity</span><span class="tag">Schlumberger VES</span><span class="tag">Hydrogeophysics</span></div></article>
       </div>
       <div class="research-topics"><h3>Milestones</h3></div>
       <div class="journey" aria-label="Research and field milestones">
         <article class="journey-item"><time>Dec 2026</time><div><h3>First journal article &amp; international congress</h3><p>Published a comparison of global gravity products and presented research on earthquake recurrence.</p></div></article>
-        <article class="journey-item"><time>May 2026 – present</time><div><h3>Founder and developer · Geonarba</h3><p>Building an open-source Python workspace for processing, visualising and interpreting geophysical data.</p></div></article>
-        <article class="journey-item"><time>2024 – 2026</time><div><h3>Graduate research · Eskişehir Technical University</h3><p>Potential-field processing and inversion, geothermal characterization and seismicity analysis.</p></div></article>
-        <article class="journey-item"><time>Jun 2025 – Sep 2026</time><div><h3>Field geophysics · ZSN Geology Engineering</h3><p>Electrical-resistivity surveying for groundwater exploration in Eskişehir.</p></div></article>
-        <article class="journey-item"><time>Feb – Jun 2022</time><div><h3>Research internship · Mohammed First University</h3><p>Ground magnetic survey processing and geological map digitization in Morocco.</p></div></article>
+        <article class="journey-item"><time>May 2026 to present</time><div><h3>Founder and developer · Geonarba</h3><p>Building an open-source Python workspace for processing, visualising and interpreting geophysical data.</p></div></article>
+        <article class="journey-item"><time>2024 to 2026</time><div><h3>Graduate research · Eskişehir Technical University</h3><p>Potential-field processing and inversion, geothermal characterization and seismicity analysis.</p></div></article>
+        <article class="journey-item"><time>Jun 2025 to Sep 2026</time><div><h3>Field geophysics · ZSN Geology Engineering</h3><p>Electrical-resistivity surveying for groundwater exploration in Eskişehir.</p></div></article>
+        <article class="journey-item"><time>Feb to Jun 2022</time><div><h3>Research internship · Mohammed First University</h3><p>Ground magnetic survey processing and geological map digitization in Morocco.</p></div></article>
       </div>
     </div>
   </section>
@@ -464,7 +704,7 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
     <div class="wrap">
       <div class="about-grid">
         <div class="about-copy"><p class="eyebrow">About me</p><h2 id="about-title">Understanding the Earth from the data up.</h2><p>My academic journey spans Morocco and Türkiye, with training in Earth sciences, mineral resources, quantitative geophysics and applied field methods. My focus is processing and inverting gravity and magnetic data to understand subsurface structures and geothermal systems.</p><p>I combine spectral analysis, seismicity analysis, geospatial modelling and field observations with scientific programming. As the founder and sole developer of Geonarba, I also develop software to support open and reproducible geophysical workflows.</p></div>
-        <dl class="facts"><div><dt>Based in</dt><dd>Eskişehir, Türkiye</dd></div><div><dt>Academic qualification</dt><dd>M.Sc. Geosciences — Eskişehir Technical University</dd></div><div><dt>Thesis advisor</dt><dd>Doç. Dr. Emir Balkan</dd></div><div><dt>Languages</dt><dd>Hausa (mother tongue) · French (academic) · Turkish (C1) · English (B2)</dd></div><div><dt>ORCID</dt><dd><a class="text-link" href="https://orcid.org/0009-0005-2956-1391" target="_blank" rel="noopener">0009-0005-2956-1391</a></dd></div></dl>
+        <dl class="facts"><div><dt>Based in</dt><dd>Eskişehir, Türkiye</dd></div><div><dt>Academic qualification</dt><dd>M.Sc. Geosciences, Eskişehir Technical University</dd></div><div><dt>Thesis advisor</dt><dd>Doç. Dr. Emir Balkan</dd></div><div><dt>Languages</dt><dd>Hausa (mother tongue) · French (academic) · Turkish (C1) · English (B2)</dd></div><div><dt>ORCID</dt><dd><a class="text-link" href="https://orcid.org/0009-0005-2956-1391" target="_blank" rel="noopener">0009-0005-2956-1391</a></dd></div></dl>
       </div>
       <div class="methods" id="skills">
         <article class="method-group"><h3>Geophysical methods</h3><div class="tags"><span class="tag">Gravity &amp; magnetic surveys</span><span class="tag">Potential-field inversion</span><span class="tag">Electrical resistivity</span><span class="tag">Spectral analysis</span><span class="tag">Occam inversion</span><span class="tag">Oasis Montaj</span><span class="tag">ZondGM2D</span><span class="tag">Surfer</span></div></article>
@@ -478,23 +718,23 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
       <header class="section-heading"><div><p class="eyebrow">Academic &amp; professional record</p><h2 id="experience-title">Education and experience</h2></div><div class="actions" style="margin:0"><a class="btn primary" href="assets/CV_Mahamadou_Bassirou_Candidate_EN.pdf" target="_blank" rel="noopener">Full CV (PDF)</a><a class="btn" href="assets/CV_Mahamadou_Bassirou_Candidate_EN.pdf" download>Download CV</a></div></header>
       <div class="record-grid">
         <div class="record-column"><h3 id="education">Education</h3><div class="record-list">
-          <article class="record"><span class="date">Sep 2024 — Aug 2026</span><h4>M.Sc. Geosciences (Geophysics)</h4><p>Eskişehir Technical University, Türkiye · GPA 3.97/4.00 · Top 5%</p><p>Thesis: Delineating the Shallow Crustal Structure of the Seferihisar Geothermal Zone Using Potential Field Data and Seismic Interpretation.</p></article>
-          <article class="record"><span class="date">Sep 2022 — Jul 2023</span><h4>Master GARMINE — Applied Geosciences for Mineral Resources (M1 completed)</h4><p>Cadi Ayyad University, Marrakech, Morocco · 13.59/20 · Ranked 4th of 21</p></article>
-          <article class="record"><span class="date">2023 — 2024</span><h4>Academic Turkish (ESTÖMER)</h4><p>Eskişehir Technical University · Level C1 (76.50)</p></article>
-          <article class="record"><span class="date">2019 — 2022</span><h4>B.Sc. Earth and Universe Sciences</h4><p>Mohammed First University, Morocco · 14.90/20, honours · Ranked 1st of 25 in final year</p></article>
+          <article class="record"><span class="date">Sep 2024 to Aug 2026</span><h4>M.Sc. Geosciences (Geophysics)</h4><p>Eskişehir Technical University, Türkiye · GPA 3.97/4.00 · Top 5%</p><p>Thesis: Delineating the Shallow Crustal Structure of the Seferihisar Geothermal Zone Using Potential Field Data and Seismic Interpretation.</p></article>
+          <article class="record"><span class="date">Sep 2022 to Jul 2023</span><h4>Master GARMINE: Applied Geosciences for Mineral Resources (M1 completed)</h4><p>Cadi Ayyad University, Marrakech, Morocco · 13.59/20 · Ranked 4th of 21</p></article>
+          <article class="record"><span class="date">2023 to 2024</span><h4>Academic Turkish (ESTÖMER)</h4><p>Eskişehir Technical University · Level C1 (76.50)</p></article>
+          <article class="record"><span class="date">2019 to 2022</span><h4>B.Sc. Earth and Universe Sciences</h4><p>Mohammed First University, Morocco · 14.90/20, honours · Ranked 1st of 25 in final year</p></article>
         </div></div>
-        <div class="record-column"><h3>Research &amp; field experience</h3><div class="record-list"><article class="record"><span class="date">May 2026 — present</span><h4>Founder &amp; sole developer — Geonarba</h4><p>Open-source Python workspace for processing and interpreting potential-field data.</p></article>
-          <article class="record"><span class="date">Sep 2024 — Aug 2026</span><h4>Graduate Researcher</h4><p>Department of Geosciences, Eskişehir Technical University</p><ul><li>Interpreted regional gravity and magnetic datasets to delineate subsurface structures and tectonic features.</li><li>Applied spectral analysis and filtering to estimate upper-crust and magnetic source depths.</li><li>Conducted earthquake hazard and probability analysis using regional seismic catalogues.</li></ul></article>
-          <article class="record"><span class="date">Jun 2025 — Sep 2026</span><h4>Survey Assistant (Field Geophysics)</h4><p>ZSN Geology Engineering, Eskişehir</p><ul><li>Schlumberger vertical electrical soundings with a METZ resistivity meter, apparent-resistivity processing and groundwater exploration.</li></ul></article>
-          <article class="record"><span class="date">Feb — Jun 2022</span><h4>Research Intern</h4><p>Dept. of Geology / Geophysics Laboratory, Mohammed First University</p><ul><li>Processed ground magnetic data and digitized geological maps for my B.Sc. thesis.</li></ul></article>
+        <div class="record-column"><h3>Research &amp; field experience</h3><div class="record-list"><article class="record"><span class="date">May 2026 to present</span><h4>Founder and sole developer of Geonarba</h4><p>Open-source Python workspace for processing and interpreting potential-field data.</p></article>
+          <article class="record"><span class="date">Sep 2024 to Aug 2026</span><h4>Graduate Researcher</h4><p>Department of Geosciences, Eskişehir Technical University</p><ul><li>Interpreted regional gravity and magnetic datasets to delineate subsurface structures and tectonic features.</li><li>Applied spectral analysis and filtering to estimate upper-crust and magnetic source depths.</li><li>Conducted earthquake hazard and probability analysis using regional seismic catalogues.</li></ul></article>
+          <article class="record"><span class="date">Jun 2025 to Sep 2026</span><h4>Survey Assistant (Field Geophysics)</h4><p>ZSN Geology Engineering, Eskişehir</p><ul><li>Schlumberger vertical electrical soundings with a METZ resistivity meter, apparent-resistivity processing and groundwater exploration.</li></ul></article>
+          <article class="record"><span class="date">Feb to Jun 2022</span><h4>Research Intern</h4><p>Dept. of Geology / Geophysics Laboratory, Mohammed First University</p><ul><li>Processed ground magnetic data and digitized geological maps for my B.Sc. thesis.</li></ul></article>
         </div></div>
       </div>
-      <div class="awards"><h3>Awards &amp; scholarships</h3><ul><li>Türkiye Bursları — full scholarship for Turkish preparation and M.Sc. (2023–2026)</li><li>Moroccan Government Scholarship — full B.Sc. scholarship (2019–2022)</li><li>CETASSO academic excellence award (2021) and UEEMO first-year laureate (2020)</li></ul></div><div class="awards"><h3>Community engagement</h3><ul><li>Co-founder and coordinator, AJVD, Niger (Feb 2026–present): sustainable agriculture, infrastructure, hygiene and youth entrepreneurship.</li><li>Project leader, Al Karam Association, Marrakech (Feb–Jun 2023): education and community support for children.</li></ul></div>
+      <div class="awards"><h3>Awards &amp; scholarships</h3><ul><li>Türkiye Bursları: full scholarship for Turkish preparation and M.Sc. (2023 to 2026)</li><li>Moroccan Government Scholarship: full B.Sc. scholarship (2019 to 2022)</li><li>CETASSO academic excellence award (2021) and UEEMO first-year laureate (2020)</li></ul></div><div class="awards"><h3>Community engagement</h3><ul><li>Co-founder and coordinator, AJVD, Niger (February 2026 to present): sustainable agriculture, infrastructure, hygiene and youth entrepreneurship.</li><li>Project leader, Al Karam Association, Marrakech (February to June 2023): education and community support for children.</li></ul></div>
     </div>
   </section>
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
     <div class="wrap"><div class="contact-panel">
-      <div><p class="eyebrow">Contact</p><h2 id="contact-title">Let's collaborate.</h2><p>Open to PhD positions and geophysics, exploration geology, GIS/geospatial and hydrogeology roles — remotely or on site, in Türkiye and internationally.</p><a class="btn" href="mailto:dannarba2@gmail.com">Email me</a></div>
+      <div><p class="eyebrow">Contact</p><h2 id="contact-title">Let's collaborate.</h2><p>Open to PhD positions and roles in geophysics, exploration geology, GIS and hydrogeology, both remotely and on site in Türkiye or internationally.</p><a class="btn" href="mailto:dannarba2@gmail.com">Email me</a></div>
       <div class="contact-list"><a href="mailto:dannarba2@gmail.com"><strong>Email</strong><small>dannarba2@gmail.com</small></a><a href="tel:+905521713026"><strong>Phone</strong><small>+90 552 171 30 26</small></a><a href="https://tr.linkedin.com/in/mahamadou-bassirou-issaka-dan-narba-876283232" target="_blank" rel="noopener"><strong>LinkedIn</strong><small>Professional profile</small></a><a href="https://www.researchgate.net/profile/Issaka-Dan-Narba-Mahamadou-Bassirou" target="_blank" rel="noopener"><strong>ResearchGate</strong><small>Research profile</small></a><a href="https://orcid.org/0009-0005-2956-1391" target="_blank" rel="noopener"><strong>ORCID</strong><small>0009-0005-2956-1391</small></a><a href="https://github.com/dannarba2-cloud" target="_blank" rel="noopener"><strong>GitHub</strong><small>Code and repositories</small></a></div>
     </div></div>
   </section>
@@ -511,7 +751,8 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
       "title": "Evaluation of Three Global Gravity Products Against Terrestrial Bouguer Gravity Profiles in the Eskişehir Basin, Türkiye",
       "authors": "Emir Balkan & Mahamadou Bassirou Issaka Dan Narba",
       "year": "2026",
-      "journal": "Eskişehir Technical University Journal of Science and Technology A – Applied Sciences and Engineering, 27(4), 558–572",
+      "palette": "estu",
+      "journal": "Eskişehir Technical University Journal of Science and Technology A: Applied Sciences and Engineering, 27(4), 558–572",
       "doi": "10.18038/estubtda.2002776",
       "pdf": "assets/papers/10.18038-estubtda.2002776.pdf",
       "preview": "assets/papers/article-first-page.jpg",
@@ -537,7 +778,7 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
     "geonarba": {
       "src": "assets/software/geonarba.webp",
       "alt": "Geonarba desktop application displaying a gridded geophysical map, processing history, and Python console",
-      "caption": "Geonarba desktop workspace — actual interface."
+      "caption": "Geonarba desktop workspace (actual interface)."
     },
     "narba-opportunities": {
       "src": "assets/software/narba-opportunities.webp",
@@ -561,7 +802,7 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
     themeButton.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme');
     themeButton.title='Switch to '+(dark?'light':'dark')+' theme';
     symbol.textContent=dark?'☀':'☾';
-    document.querySelector('meta[name="theme-color"]').content=dark?'#101d24':'#f8fafb';
+    document.querySelector('meta[name="theme-color"]').content=dark?'#171719':'#faf6fb';
   }
   themeButton.addEventListener('click',function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('mbidn-theme',root.dataset.theme)}catch(e){}renderTheme()});
   renderTheme();
@@ -613,6 +854,7 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
   if(papers.length===1){
     const paper=papers[0],path=pdfAsset(paper.pdf);
     const card=el('article','pdf-feature'),head=el('div','pub-main');
+    if(typeof paper.palette==='string')card.dataset.palette=paper.palette;
     head.append(el('h3','',paper.title));const meta=metadata(paper);if(meta)head.append(el('p','pub-author',meta));
     const abs=abstract(paper);if(abs)head.append(abs);
     if(paper.summary)head.append(el('p','publication-summary',paper.summary));
@@ -630,6 +872,7 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
     list.replaceChildren();
     papers.forEach(paper=>{
       const card=el('article','publication'), head=el('div','pub-main');
+      if(typeof paper.palette==='string')card.dataset.palette=paper.palette;
       head.append(el('h3','',paper.title));const meta=metadata(paper);if(meta)head.append(el('p','pub-author',meta));
       const abs=abstract(paper);if(abs)head.append(abs);
       const actions=el('div','publication-actions');actions.append(link('Download PDF',pdfAsset(paper.pdf),true),link('Open article',pdfAsset(paper.pdf),false));
@@ -660,7 +903,7 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
       const img=el('img');img.src=imageAsset(photo.src);img.alt=photo.alt||photo.title;img.loading='lazy';img.decoding='async';
       const caption=el('span','gallery-caption');caption.append(el('strong','',photo.title));
       const details=[photo.date,photo.location].filter(Boolean).join(' · ');if(details)caption.append(el('small','',details));
-      button.append(img,caption);button.addEventListener('click',()=>openImage(img.src,photo.title,[details,photo.caption].filter(Boolean).join(' — '),img.alt,button));
+      button.append(img,caption);button.addEventListener('click',()=>openImage(img.src,photo.title,[details,photo.caption].filter(Boolean).join('. '),img.alt,button));
       grid.append(button);
     });
   }
@@ -688,5 +931,6 @@ dialog.lightbox::backdrop{background:#101327d9;backdrop-filter:blur(4px)}
 </script>
 </body>
 </html>
+
 
 
